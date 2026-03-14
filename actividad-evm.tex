@@ -1,0 +1,401 @@
+% =============================================================================
+% ACTIVIDAD EVM - Gestión del Valor Ganado
+% Diseño profesional | Compilar: pdflatex actividad-evm.tex
+% Formato: 6 páginas | Interlineado 1,5 | Diseño ampliado
+% =============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% --- Tipografía profesional ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[sfdefault]{carlito}
+
+% --- Diseño de página: proporciones profesionales ---
+\usepackage[ margin=1.65cm,
+             headheight=28pt,
+             headsep=10pt,
+             footskip=28pt,
+             includehead,
+             includefoot]{geometry}
+\usepackage{setspace}
+\setstretch{1.5}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\parskip}{0.5ex}
+
+% --- Matemáticas ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- Gráficos y color ---
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+
+% --- Tablas profesionales ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{siunitx}
+\usepackage[font=bf,labelfont=bf,position=above,skip=6pt]{caption}
+
+% --- Cajas y bloques ---
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% --- Listas y enumeración ---
+\usepackage{enumitem}
+
+% --- Hipervínculos ---
+\usepackage[hidelinks]{hyperref}
+
+% --- Formato profesional de títulos ---
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\color{primary}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalfont\large\bfseries\color{primary}}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.8ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{0.6ex}
+
+% --- Símbolo euro ---
+\usepackage{eurosym}
+
+% --- Comandos personalizados ---
+\newcommand{\euroformat}[1]{#1\,\euro}
+\newcommand{\pct}[1]{#1\,\%}
+\newcommand{\evm}[1]{\textbf{#1}}
+\newcommand{\evmneg}[1]{\textcolor{red!70!black}{\textbf{#1}}}
+\newcommand{\evmpos}[1]{\textcolor{green!50!black}{\textbf{#1}}}
+
+% --- Paleta (referencia imagen) ---
+% Encabezado: #4692CB | Fila alterna: #D1E6F3 | Texto: #333333
+\definecolor{primary}{HTML}{4692CB}
+\definecolor{accent}{HTML}{4692CB}
+\definecolor{light}{HTML}{D1E6F3}
+\definecolor{muted}{HTML}{333333}
+
+% --- Cajas: estilo profesional minimalista ---
+\newtcolorbox{preguntabox}{
+  colback=light,
+  colframe=accent!40,
+  boxrule=0.4pt,
+  arc=2pt,
+  left=12pt,
+  right=12pt,
+  top=6pt,
+  bottom=6pt,
+  fontupper=\normalsize
+}
+
+% --- Bloque de respuesta: línea lateral en color primario ---
+\newtcolorbox{respblock}{
+  colback=white,
+  colframe=white,
+  boxrule=0pt,
+  left=10pt,
+  right=0pt,
+  top=6pt,
+  bottom=6pt,
+  borderline west={2pt}{0pt}{accent!60},
+  before upper={\parskip4pt\normalsize}
+}
+
+% Euro en modo matemático
+\newcommand{\euromath}{\,\mbox{\euro}}
+
+% --- Configuración siunitx ---
+\sisetup{
+  output-decimal-marker={,},
+  group-separator={\,},
+  group-minimum-digits=4
+}
+
+% --- Cabecera: diseño profesional sin tabla | Pie: Actividades + página ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textbf{Metodología de Gestión y Dirección de Proyectos}}
+\fancyhead[R]{\footnotesize\color{muted}28-02-2026}
+\fancyhead[C]{}
+\fancyfoot[C]{}
+\fancyfoot[R]{%
+  \textcolor{muted}{\small Actividades}\quad
+  \colorbox{accent!80}{\textcolor{white}{\bfseries\thepage}}%
+}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent!30}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Título profesional ---
+\title{\vspace{-0.3cm}
+  {\color{primary}\textbf{Actividad: Gestión del Valor Ganado (EVM)}}\\[0.4em]
+  \normalsize\normalfont\color{muted} Ejercicios de aplicación práctica
+}
+\author{Nilton Raul Gonzano Rojas}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% =============================================================================
+\section*{Contexto}
+% =============================================================================
+
+Se analiza un proyecto de desarrollo de software con las siguientes características: duración planificada de \textbf{6 meses} y presupuesto total de \textbf{115\,000\,\euro}. A continuación se presenta la línea base del proyecto (Valor Planificado, PV):
+
+\begin{table}[htbp]
+\centering
+\caption{Línea base del proyecto (PV)}
+\small
+\begin{tabular}{@{} l *{6}{r} r @{}}
+\toprule
+\rowcolor{primary}
+\textcolor{white}{\textbf{Concepto}} &
+\textcolor{white}{\textbf{M1}} & \textcolor{white}{\textbf{M2}} & \textcolor{white}{\textbf{M3}} & \textcolor{white}{\textbf{M4}} & \textcolor{white}{\textbf{M5}} & \textcolor{white}{\textbf{M6}} & \textcolor{white}{\textbf{Total}} \\
+\midrule
+Coste planificado mensual (PV)  & 23\,000 & 15\,000 & 16\,000 & 19\,000 & 20\,000 & 22\,000 & 115\,000 \\
+\rowcolor{light}
+PV acumulado                   & 23\,000 & 38\,000 & 54\,000 & 73\,000 & 93\,000 & 115\,000 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{-4pt}
+% =============================================================================
+\section*{Parte A -- Control en el mes 3}
+% =============================================================================
+
+En el mes 3 se realiza un primer análisis de control del proyecto. A continuación se muestran los datos reales registrados hasta esa fecha:
+
+\begin{table}[htbp]
+\centering
+\caption{Datos reales hasta el mes 3}
+\small
+\begin{tabular}{@{} l *{3}{r} *{3}{c} r @{}}
+\toprule
+\rowcolor{primary}
+\textcolor{white}{\textbf{Concepto}} &
+\textcolor{white}{\textbf{M1}} & \textcolor{white}{\textbf{M2}} & \textcolor{white}{\textbf{M3}} & \textcolor{white}{\textbf{M4}} & \textcolor{white}{\textbf{M5}} & \textcolor{white}{\textbf{M6}} & \textcolor{white}{\textbf{Total}} \\
+\midrule
+Coste real (AC)        & 21\,000 & 18\,000 & 19\,000 & -- & -- & -- & 58\,000 \\
+\rowcolor{light}
+AC acumulado           & 21\,000 & 39\,000 & 58\,000 & -- & -- & -- & 58\,000 \\
+Avance real (\%)       & 8 & 15 & 14 & -- & -- & -- & 37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Desarrollo parte A}
+
+\noindent\textbf{Datos iniciales para el mes 3:}\\[2pt]
+Valor Planificado (PV) = 54\,000\,\euro \quad$|$\quad Coste Real (AC) = 58\,000\,\euro \quad$|$\quad Avance real = 37\,\%
+\[
+\text{EV} = \text{BAC} \times \text{\% completo} = 115\,000 \times 0{,}37 = \mathbf{42\,550}\,\euro
+\]
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{1. ¿Por encima o por debajo del presupuesto?}
+
+\textit{Respuesta:} El proyecto va \textbf{por encima del presupuesto}.
+
+\smallskip
+\underline{Cálculos:}
+\begin{align*}
+\text{CV} &= \text{EV} - \text{AC} = 42\,550 - 58\,000 = \mathbf{-15\,450}\,\euro \\[1pt]
+\text{CPI} &= \frac{\text{EV}}{\text{AC}} = \frac{42\,550}{58\,000} = \mathbf{0{,}734}
+\end{align*}
+\underline{Conclusión:} Hemos gastado más dinero del que el trabajo realizado justifica: 15\,450\,\euro\ de más. El Índice de Desempeño del Coste (CPI) de 0,734 indica que por cada euro invertido solo «recuperamos» 0,73\,\euro\ de valor. \textbf{En resumen:} el proyecto va por encima del presupuesto y hay que actuar para corregir el desvío.
+\end{respblock}
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{2. ¿Retrasado o adelantado?}
+
+
+\textit{Respuesta:} El proyecto va \textbf{retrasado}.
+
+\smallskip
+\underline{Cálculos:}
+\begin{align*}
+\text{SV} &= \text{EV} - \text{PV} = 42\,550 - 54\,000 = \mathbf{-11\,450}\,\euro \\[1pt]
+\text{SPI} &= \frac{\text{EV}}{\text{PV}} = \frac{42\,550}{54\,000} = \mathbf{0{,}788}
+\end{align*}
+\underline{Conclusión:} Debíamos tener completado trabajo por valor de 54\,000\,\euro\ y solo tenemos 42\,550\,\euro; nos faltan 11\,450\,\euro. Avanzamos al 78,8\,\% del ritmo previsto (Índice de Desempeño del Cronograma (SPI) = 0,788). \textbf{En resumen:} el proyecto va retrasado respecto al cronograma planificado.
+\end{respblock}
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{3. ¿Coste estimado al final (EAC)?}
+
+
+\textit{Respuesta:} Tres proyecciones según metodología EVM:
+
+\medskip
+\begin{tabular}{@{}p{4.8cm}@{\quad}l@{}}
+\textbf{3.1 Valor Optimista (VO)} & EAC = AC + (BAC $-$ EV) \\
+Trabajo pendiente al coste planificado & $= 58\,000 + 72\,450 = \mathbf{130\,450}\,\euro$ \\[6pt]
+\textbf{3.2 Valor Esperado (VE)} & EAC = BAC / CPI \\
+Según CPI actual & $= 115\,000 / 0{,}734 = \mathbf{156\,812}\,\euro$ \\[6pt]
+\textbf{3.3 Valor Pesimista (VP)} & EAC = AC + (BAC $-$ EV) / (CPI $\times$ SPI) \\
+CPI y SPI & $= 58\,000 + 72\,450/0{,}578 = \mathbf{183\,261}\,\euro$ \\
+\end{tabular}
+
+\medskip
+\underline{Tiempo esperado en terminar:}
+\[
+\text{EAC}_{\text{tiempo}} = \frac{\text{Duración planificada}}{\text{SPI}} = \frac{6}{0{,}788} = \mathbf{7{,}6}\text{ meses}
+\]
+
+\medskip
+\underline{Conclusión (BAC, EAC, TCPI):} \textbf{BAC} (Presupuesto planificado): 115\,000\,\euro. \textbf{EAC} (coste estimado al finalizar): 156\,812\,\euro\ (caso más probable); sobrecoste previsto $\approx$ 42\,000\,\euro. \textbf{TCPI} para cumplir BAC: (BAC$-$EV)/(BAC$-$AC) $= 72\,450/57\,000 = 1{,}27$ --- exige una mejora del 27\,\% en eficiencia; para cumplir el EAC: $0{,}73$. \textbf{En resumen:} el proyecto acabará en $\approx$ 7,6 meses con sobrecoste; requiere medidas correctivas para acercarse al BAC.
+\end{respblock}
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{4. ¿Finalización con retraso o adelanto?}
+
+
+\textit{Respuesta:} Se finalizará con \textbf{retraso}.
+
+\smallskip
+\underline{Cálculos:}
+\[
+\text{Duración} = \frac{6}{\text{SPI}} = \frac{6}{0{,}788} = \mathbf{7{,}6}\text{ meses}
+\]
+\underline{Conclusión:} Al ritmo actual (78,8\,\% del previsto), el proyecto necesita unos 7,6 meses en lugar de 6; es decir, unos 1,6 meses de retraso. \textbf{En resumen:} sin acelerar el avance, la entrega llegará con retraso.
+\end{respblock}
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{5. ¿Qué harías para controlar el proyecto?}
+
+\textit{Respuesta:} Priorizaría: (1) Análisis de causa raíz del desvío; (2) Revisión de alcance para reducir o posponer entregables; (3) Ajuste de recursos para recuperar el cronograma; (4) Seguimiento quincenal de Gestión del Valor Ganado (EVM); (5) Comunicación proactiva con los interesados.
+
+\smallskip
+\underline{Conclusión:} Dado el sobrecoste y el retraso, hay que identificar las causas, ajustar el plan y actuar con medidas correctivas concretas para recuperar el proyecto.
+\end{respblock}
+
+\vspace{8pt}
+% =============================================================================
+\section*{Parte B -- Control en el mes 5}
+% =============================================================================
+
+Tras aplicar medidas correctivas tras el análisis del mes 3, se evalúa el estado del proyecto en el mes 5. Datos reales acumulados:
+
+\begin{table}[htbp]
+\centering
+\caption{Datos reales hasta el mes 5}
+\small
+\begin{tabular}{@{} l *{5}{r} c r @{}}
+\toprule
+\rowcolor{primary}
+\textcolor{white}{\textbf{Concepto}} &
+\textcolor{white}{\textbf{M1}} & \textcolor{white}{\textbf{M2}} & \textcolor{white}{\textbf{M3}} & \textcolor{white}{\textbf{M4}} & \textcolor{white}{\textbf{M5}} & \textcolor{white}{\textbf{M6}} & \textcolor{white}{\textbf{Total}} \\
+\midrule
+Coste real (AC)        & 21\,000 & 18\,000 & 19\,000 & 20\,000 & 21\,000 & -- & 99\,000 \\
+\rowcolor{light}
+AC acumulado           & 21\,000 & 39\,000 & 58\,000 & 78\,000 & 99\,000 & -- & 99\,000 \\
+Avance real (\%)       & 8 & 15 & 14 & 21 & 22 & -- & 80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Desarrollo parte B}
+
+\noindent\textbf{Datos iniciales para el mes 5:}\\[2pt]
+Valor Planificado (PV) = 93\,000\,\euro \quad$|$\quad Coste Real (AC) = 99\,000\,\euro \quad$|$\quad Avance real = 80\,\%
+\[
+\text{EV} = \text{BAC} \times \text{\% completo} = 115\,000 \times 0{,}80 = \mathbf{92\,000}\,\euro
+\]
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{1. ¿Por encima o por debajo del presupuesto?}
+
+\textit{Respuesta:} El proyecto va \textbf{por encima del presupuesto}; los indicadores han mejorado respecto al mes 3.
+
+\smallskip
+\underline{Cálculos:}
+\begin{align*}
+\text{CV} &= \text{EV} - \text{AC} = 92\,000 - 99\,000 = \mathbf{-7\,000}\,\euro \\[1pt]
+\text{CPI} &= \frac{\text{EV}}{\text{AC}} = \frac{92\,000}{99\,000} = \mathbf{0{,}929}
+\end{align*}
+\underline{Conclusión:} Aún hay sobrecoste (7\,000\,\euro), pero la eficiencia ha mejorado: el Índice de Desempeño del Coste (CPI) pasó de 0,73 a 0,93 por euro gastado. \textbf{En resumen:} seguimos por encima del presupuesto, pero la tendencia es favorable; las medidas del mes 3 están dando resultado.
+\end{respblock}
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{2. ¿Retrasado o adelantado?}
+
+\textit{Respuesta:} El proyecto va \textbf{ligeramente retrasado}; el cronograma se ha recuperado notablemente desde el mes 3.
+
+\smallskip
+\underline{Cálculos:}
+\begin{align*}
+\text{SV} &= \text{EV} - \text{PV} = 92\,000 - 93\,000 = \mathbf{-1\,000}\,\euro \\[1pt]
+\text{SPI} &= \frac{\text{EV}}{\text{PV}} = \frac{92\,000}{93\,000} = \mathbf{0{,}989}
+\end{align*}
+\underline{Conclusión:} Falta muy poco trabajo para estar al día (1\,000\,\euro). Avanzamos al 98,9\,\% del ritmo previsto (Índice de Desempeño del Cronograma (SPI) = 0,989). \textbf{En resumen:} el proyecto va ligeramente retrasado pero el cronograma se ha recuperado notablemente frente al mes 3.
+\end{respblock}
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{3. ¿Coste estimado al final (EAC)?}
+
+\textit{Respuesta:} Tres proyecciones según metodología EVM:
+
+\medskip
+\begin{tabular}{@{}p{4.8cm}@{\quad}l@{}}
+\textbf{3.1 Valor Optimista (VO)} & EAC = AC + (BAC $-$ EV) \\
+Trabajo pendiente al coste planificado & $= 99\,000 + 23\,000 = \mathbf{122\,000}\,\euro$ \\[6pt]
+\textbf{3.2 Valor Esperado (VE)} & EAC = BAC / CPI \\
+Según CPI actual & $= 115\,000 / 0{,}929 = \mathbf{123\,789}\,\euro$ \\[6pt]
+\textbf{3.3 Valor Pesimista (VP)} & EAC = AC + (BAC $-$ EV) / (CPI $\times$ SPI) \\
+CPI y SPI & $= 99\,000 + 23\,000/0{,}919 = \mathbf{124\,034}\,\euro$ \\
+\end{tabular}
+
+\medskip
+\underline{Tiempo esperado en terminar:}
+\[
+\text{EAC}_{\text{tiempo}} = \frac{\text{Duración planificada}}{\text{SPI}} = \frac{6}{0{,}989} = \mathbf{6{,}07}\text{ meses}
+\]
+
+\medskip
+\underline{Conclusión (BAC, EAC, TCPI):} \textbf{BAC}: 115\,000\,\euro. \textbf{EAC}: 123\,789\,\euro\ (caso más probable); sobrecoste $\approx$ 9\,000\,\euro. \textbf{TCPI} para cumplir BAC: (BAC$-$EV)/(BAC$-$AC) $= 23\,000/16\,000 = 1{,}44$ --- aún exigiría mejorar eficiencia; para cumplir el EAC: $0{,}93$ (muy cercano). \textbf{En resumen:} el proyecto terminará en $\approx$ 6,07 meses con sobrecoste controlado; la situación es favorable.
+\end{respblock}
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{4. ¿Finalización con retraso o adelanto?}
+
+\textit{Respuesta:} Se finalizará con \textbf{retraso mínimo}, prácticamente en plazo (diferencia $\approx$ 2 semanas).
+
+\smallskip
+\underline{Cálculos:}
+\[
+\text{Duración} = \frac{6}{\text{SPI}} = \frac{6}{0{,}989} = \mathbf{6{,}07}\text{ meses}
+\]
+\underline{Conclusión:} La duración estimada es de unas 6,07 meses; la diferencia con los 6 meses previstos es de unas 2 semanas. \textbf{En resumen:} retraso mínimo; el proyecto finaliza prácticamente en plazo.
+\end{respblock}
+
+\vspace{4pt}
+\begin{respblock}
+\textbf{5. ¿Las medidas del mes 3 han tenido efecto positivo o negativo? Justifica.}
+
+\textit{Respuesta:} Las medidas han tenido \textbf{efecto positivo}; la comparativa mes 3--mes 5 muestra mejora en todos los indicadores.
+
+\smallskip
+\underline{Comparativa mes 3 $\to$ mes 5:}\\
+Índice de Desempeño del Coste (CPI): 0,734 $\to$ 0,929 (mejor eficiencia de coste) \quad|\quad
+Índice de Desempeño del Cronograma (SPI): 0,788 $\to$ 0,989 (cronograma recuperado)\\
+Variación del Coste (CV): $-15\,450$ $\to$ $-7\,000$\,\euro \quad|\quad
+Variación del Cronograma (SV): $-11\,450$ $\to$ $-1\,000$\,\euro \quad|\quad
+Estimación al Finalizar (EAC): 156\,812 $\to$ 123\,789\,\euro
+
+\smallskip
+\underline{Conclusión:} Todos los indicadores mejoran: CPI (0,73 $\to$ 0,93), SPI (0,79 $\to$ 0,99), CV y SV se acercan a cero, y el sobrecoste previsto baja de 42\,000 a 9\,000\,\euro. \textbf{En resumen:} las medidas del mes 3 tuvieron efecto positivo; el proyecto se está recuperando y la tendencia es favorable.
+\end{respblock}
+
+\end{document}
